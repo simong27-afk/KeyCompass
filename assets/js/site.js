@@ -222,13 +222,22 @@
 
   /* --- booking buttons ---------------------------------------------------- */
   /* Each booking button is a real link to the Cal.com page, so a blocked embed
-     still gets the visitor to the calendar. Cal opens its own modal on click
-     but does not stop the link, so stop it here - only once Cal is loaded, and
-     only for a plain left click, so cmd-click still opens a new tab. */
+     still gets the visitor to the calendar. The embed script only starts
+     loading on the first touch, hover or focus, so on a phone the first tap
+     used to arrive before Cal had wired up its own click handling: the link
+     was stopped and nothing opened until a second tap. Open the modal through
+     Cal's command queue instead, which works whether or not the script has
+     finished loading, and stop Cal's own handler so it never opens twice.
+     Only for a plain left click, so cmd-click still opens a new tab. */
   Array.prototype.forEach.call(document.querySelectorAll('[data-cal-link]'), function (el) {
     el.addEventListener('click', function (e) {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (window.Cal && window.Cal.ns && window.Cal.ns.intake) e.preventDefault();
+      var ns = el.getAttribute('data-cal-namespace') || 'intake';
+      var api = window.Cal && window.Cal.ns && window.Cal.ns[ns];
+      if (!api) return;               /* embed not booted: follow the link */
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      api('modal', { calLink: el.getAttribute('data-cal-link') });
     });
   });
 
