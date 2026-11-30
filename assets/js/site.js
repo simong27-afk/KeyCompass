@@ -50,36 +50,82 @@
   }
 
   /* --- mobile menu --------------------------------------------------------- */
+  /* Opening and closing are animated in CSS (.is-open / .is-closing); the panel
+     only goes back to [hidden] once the close animation has finished. */
   var menuBtn = document.getElementById('menubtn');
   var menu = document.getElementById('menu');
   if (menuBtn && menu && hdr) {
-    var lockedY = 0;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var closeTimer = 0, hideTimer = 0, isOpen = false;
+
+    /* Live London time. Ticks every frame (hundredths of a second) only while
+       the menu is open; with reduced motion it shows whole seconds instead. */
+    var timeEl = document.getElementById('menu-time');
+    var tzEl = document.getElementById('menu-tz');
+    var fmt = null;
+    try {
+      fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit',
+        minute: '2-digit', second: '2-digit', hour12: false, timeZoneName: 'short' });
+    } catch (err) { fmt = null; }
+    function tick() {
+      if (!fmt || !timeEl) return;
+      var d = new Date(), p = {};
+      fmt.formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+      var cs = still ? '' : '<span class="cs">.' + ('0' + Math.floor(d.getMilliseconds() / 10)).slice(-2) + '</span>';
+      timeEl.innerHTML = p.hour + ':' + p.minute + '<span class="s">:' + p.second + '</span>' + cs;
+      if (tzEl) tzEl.textContent = 'LDN \u00b7 ' + (p.timeZoneName === 'GMT+1' ? 'BST' : (p.timeZoneName || 'GMT'));
+    }
+    var clockTimer = 0;
+    function loop() { if (!isOpen) return; tick(); requestAnimationFrame(loop); }
+    function startClock() {
+      tick();
+      if (still) { clockTimer = setInterval(tick, 1000); } else { requestAnimationFrame(loop); }
+    }
+    function stopClock() { clearInterval(clockTimer); }
+
     function setMenu(open) {
-      menu.hidden = !open;
-      hdr.classList.toggle('is-open', open);
+      clearTimeout(closeTimer); clearTimeout(hideTimer);
+      isOpen = open;
       menuBtn.setAttribute('aria-expanded', String(open));
+      hdr.classList.toggle('is-open', open);
       if (open) {
-        lockedY = window.scrollY;
+        menu.classList.remove('is-closing');
+        menu.hidden = false;
+        void menu.offsetWidth;   /* commit the closed state so the wipe runs */
+        menu.classList.add('is-open');
         document.body.style.overflow = 'hidden';
+        startClock();
         menu.focus();          /* the panel, not the first link - focusing a
                                   link made it look already selected */
       } else {
+        /* Release the scroll lock straight away so a section jump can run
+           while the panel animates out. */
         document.body.style.overflow = '';
+        stopClock();
+        if (still) { menu.classList.remove('is-open'); menu.hidden = true; return; }
+        menu.classList.add('is-closing');
+        closeTimer = setTimeout(function () {
+          menu.classList.remove('is-open');
+          hideTimer = setTimeout(function () {
+            menu.classList.remove('is-closing');
+            menu.hidden = true;
+          }, 700);
+        }, 250);
       }
     }
     menuBtn.addEventListener('click', function () {
-      setMenu(menu.hidden);
+      setMenu(!isOpen);
     });
     /* Close before the section scroll runs, so the scroll lock is already off. */
     menu.addEventListener('click', function (e) {
       if (e.target.closest('a')) setMenu(false);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); }
+      if (e.key === 'Escape' && isOpen) { setMenu(false); menuBtn.focus(); }
     });
     /* Rotating the phone to landscape can cross the breakpoint mid-menu. */
     window.addEventListener('resize', function () {
-      if (!menu.hidden && window.innerWidth >= 1040) setMenu(false);
+      if (isOpen && window.innerWidth >= 1040) setMenu(false);
     });
   }
 

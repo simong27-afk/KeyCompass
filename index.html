@@ -344,7 +344,8 @@
        data-cal-namespace="intake" data-cal-link="simongeils/30min"><span class="wide-only">Book a session</span><span class="narrow-only">Book</span></a>
     <button class="menubtn" id="menubtn" type="button"
             aria-expanded="false" aria-controls="menu" aria-label="Menu">
-      <span class="menubtn__rules" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menubtn__word" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+      <span class="menubtn__rules" aria-hidden="true"><i></i><i></i></span>
     </button>
   </div>
 
@@ -355,18 +356,27 @@
        way in that is not scrolling. Built from the same 2px rules as the rest
        of the page rather than a borrowed hamburger. -->
 <div class="menu" id="menu" tabindex="-1" hidden>
+    <p class="menu__eyebrow micro">Your keys never leave your hands</p>
+    <span class="menu__rule" aria-hidden="true"></span>
     <nav class="menu__nav" aria-label="Sections">
-      <a href="#services">Services</a>
-      <a href="#inheritance">Inheritance</a>
-      <a href="#method">How it works</a>
-      <a href="#who">Who it's for</a>
-      <a href="#faq">Questions</a>
-      <a href="/pricing">Pricing</a>
-      <a href="/guides/">Guides</a>
-      <a href="/about">About</a>
+      <a href="#services"><span class="menu__mask"><span class="menu__idx">01</span></span><span class="menu__mask"><span class="menu__lbl">Services</span></span></a>
+      <a href="#inheritance" class="is-lead"><span class="menu__mask"><span class="menu__idx">02</span></span><span class="menu__mask"><span class="menu__lbl">Inheritance</span></span></a>
+      <a href="#method"><span class="menu__mask"><span class="menu__idx">03</span></span><span class="menu__mask"><span class="menu__lbl">How it works</span></span></a>
+      <a href="#who"><span class="menu__mask"><span class="menu__idx">04</span></span><span class="menu__mask"><span class="menu__lbl">Who it's for</span></span></a>
+      <a href="#faq"><span class="menu__mask"><span class="menu__idx">05</span></span><span class="menu__mask"><span class="menu__lbl">Questions</span></span></a>
+      <a href="/pricing"><span class="menu__mask"><span class="menu__idx">06</span></span><span class="menu__mask"><span class="menu__lbl">Pricing</span></span></a>
+      <a href="/guides/"><span class="menu__mask"><span class="menu__idx">07</span></span><span class="menu__mask"><span class="menu__lbl">Guides</span></span></a>
+      <a href="/about"><span class="menu__mask"><span class="menu__idx">08</span></span><span class="menu__mask"><span class="menu__lbl">About</span></span></a>
     </nav>
-    <a class="btn btn--accent menu__cta" href="https://cal.com/simongeils/30min"
-       data-cal-namespace="intake" data-cal-link="simongeils/30min">Book a session</a>
+    <p class="menu__clock">
+      <span class="menu__clock-lab micro"><span>Local time</span><span class="menu__tz" id="menu-tz">LDN</span></span>
+      <span class="menu__time" id="menu-time" aria-hidden="true"></span>
+    </p>
+    <p class="menu__row">
+      <a class="btn btn--accent menu__cta" href="https://cal.com/simongeils/30min"
+         data-cal-namespace="intake" data-cal-link="simongeils/30min">Book a session</a>
+      <span class="menu__legal micro"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
+    </p>
   </div>
 
 <main id="main">

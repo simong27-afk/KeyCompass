@@ -213,43 +213,108 @@ body{
 /* --- mobile menu --------------------------------------------------------- */
 .narrow-only{display:none}
 .menubtn{
-  display:none;align-items:center;justify-content:center;
-  width:44px;height:44px;margin-left:.35rem;padding:0;
+  display:none;align-items:center;gap:.65rem;
+  min-width:44px;height:44px;margin-left:.35rem;padding:0 0 0 .35rem;
   background:none;border:0;border-radius:0;cursor:pointer;color:var(--ground);
+  font:400 .625rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
 }
-.menubtn__rules{display:block;width:22px}
+/* The word rolls from Menu to Close inside a one-line window. */
+.menubtn__word{display:block;height:1em;overflow:hidden;width:6.6ch;text-align:right}
+.menubtn__word span{display:block;transition:transform .5s cubic-bezier(.76,0,.24,1)}
+.hdr.is-open .menubtn__word span{transform:translateY(-100%)}
+.menubtn__rules{display:block;position:relative;width:20px;height:12px}
 .menubtn__rules i{
-  display:block;height:2px;background:currentColor;
-  transition:transform .3s var(--ease),opacity .2s var(--ease);
+  position:absolute;left:0;width:20px;height:2px;background:currentColor;
+  transition:transform .5s cubic-bezier(.76,0,.24,1),top .5s cubic-bezier(.76,0,.24,1);
 }
-.menubtn__rules i+i{margin-top:5px}
-.hdr.is-open .menubtn__rules i:nth-child(1){transform:translateY(7px) rotate(45deg)}
-/* Opacity alone left the middle bar's two end pixels visible on iOS Safari
-   (a dot either side of the cross), so it also collapses to nothing. */
-.hdr.is-open .menubtn__rules i:nth-child(2){opacity:0;transform:scaleX(0);visibility:hidden}
-.hdr.is-open .menubtn__rules i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.menubtn__rules i:first-child{top:2px}
+.menubtn__rules i:last-child{top:8px}
+.hdr.is-open .menubtn__rules i:first-child{top:5px;transform:rotate(45deg)}
+.hdr.is-open .menubtn__rules i:last-child{top:5px;transform:rotate(-45deg)}
+/* While the menu is open, its own Book a session button is the only one. */
+.hdr__in>.btn{transition:opacity .3s var(--ease),transform .4s cubic-bezier(.76,0,.24,1),visibility 0s}
+.hdr.is-open .hdr__in>.btn{
+  opacity:0;transform:translateY(-8px);visibility:hidden;pointer-events:none;
+  transition:opacity .25s var(--ease),transform .4s cubic-bezier(.76,0,.24,1),visibility 0s .4s;
+}
+.hdr.is-open{background:var(--ink);border-bottom-color:transparent}
 
 /* [hidden] hides via the UA stylesheet, whose specificity loses to the class
    rule below - so this has to be stated explicitly or the panel renders open. */
 .menu[hidden]{display:none}
 .menu{
-  position:fixed;inset:0;z-index:40;background:var(--pitch);
+  position:fixed;inset:0;z-index:40;background:var(--ink);
   /* Links start just under the header rather than centred: on a tall phone,
      centring left them halfway down the screen under a band of empty black. */
-  padding:calc(70px + clamp(1.5rem,5vw,2.5rem)) var(--gut) var(--gut);
-  display:flex;flex-direction:column;justify-content:flex-start;gap:2.5rem;
+  padding:calc(64px + .75rem) var(--gut) var(--gut);
+  display:flex;flex-direction:column;justify-content:flex-start;
   overflow-y:auto;
+  /* Opening: the panel wipes down from the top. */
+  clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.76,0,.24,1);
 }
-.menu__nav{display:flex;flex-direction:column;border-top:var(--rule) solid rgba(243,242,242,.9)}
-.menu__nav a{
-  padding:1.15rem 0;border-bottom:1px solid var(--line-d);
-  font-size:clamp(1.5rem,7vw,2.125rem);font-weight:600;letter-spacing:-.028em;
-  line-height:1.1;text-decoration:none;color:var(--ground);
-  transition:color .2s var(--ease),padding-left .3s var(--ease);
-}
-.menu__nav a:hover,.menu__nav a:focus-visible{color:var(--accent);padding-left:.5rem}
-.menu__cta{align-self:flex-start;flex:0 0 auto}
+.menu.is-open{clip-path:inset(0 0 0 0)}
+/* The panel scrolls on short screens; nothing inside it may shrink to fit. */
+.menu>*{flex-shrink:0}
 .menu:focus{outline:none}
+.menu__eyebrow{color:var(--dim);margin:0;opacity:0;transition:opacity .4s var(--ease)}
+/* A 2px rule draws across like a pen line. */
+.menu__rule{
+  display:block;height:var(--rule);background:var(--ground);margin:.75rem 0 .25rem;
+  transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.16,1,.3,1);
+}
+.menu__nav{display:flex;flex-direction:column}
+.menu__nav a{
+  display:grid;grid-template-columns:28px minmax(0,1fr);align-items:end;gap:10px;
+  padding:13px 0 5px;border-bottom:1px solid var(--line-d);
+  text-decoration:none;color:var(--ground);
+}
+/* Each link slides up out of its own mask, one after another. */
+.menu__mask{display:block;overflow:hidden;padding-bottom:.16em}
+.menu__nav a>.menu__mask:first-child{padding-bottom:9px}
+.menu__mask>span{display:block;transform:translateY(110%);transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.menu__idx{font:400 .625rem/1 var(--mono);letter-spacing:.06em;color:var(--dim)}
+.menu__lbl{
+  font-size:clamp(1.625rem,7.8vw,2rem);font-weight:300;letter-spacing:-.035em;line-height:1;
+  transition:font-weight .3s var(--ease);
+}
+.menu__nav a.is-lead .menu__idx{color:var(--accent)}
+.menu__nav a:hover .menu__lbl,.menu__nav a:focus-visible .menu__lbl{font-weight:600}
+.menu__nav a:hover .menu__idx,.menu__nav a:focus-visible .menu__idx{color:var(--accent)}
+/* Live London time, sitting at the foot of the panel. */
+.menu__clock{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:.75rem;
+  margin:auto 0 0;padding-top:.9rem;border-top:1px solid var(--line-d);
+}
+.menu__clock-lab{display:flex;flex-direction:column;gap:.4rem;color:var(--dim)}
+.menu__tz{color:var(--ground)}
+.menu__time{font:200 1.75rem/1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.menu__time .s{color:var(--accent)}
+.menu__time .cs{color:var(--dim)}
+.menu__row{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin:1rem 0 0}
+.menu__cta{flex:0 0 auto}
+.menu__legal{display:flex;gap:.9rem}
+.menu__legal a{color:var(--dim);text-decoration:none}
+.menu__legal a:hover,.menu__legal a:focus-visible{color:var(--ground)}
+.menu__clock,.menu__row{opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .6s cubic-bezier(.16,1,.3,1)}
+/* Open: staggered after the panel has started to wipe. */
+.menu.is-open .menu__eyebrow{opacity:1;transition-delay:.35s}
+.menu.is-open .menu__rule{transform:scaleX(1);transition-delay:.3s}
+.menu.is-open .menu__mask>span{transform:translateY(0)}
+.menu.is-open .menu__nav a:nth-child(1) .menu__mask>span{transition-delay:.38s}
+.menu.is-open .menu__nav a:nth-child(2) .menu__mask>span{transition-delay:.435s}
+.menu.is-open .menu__nav a:nth-child(3) .menu__mask>span{transition-delay:.49s}
+.menu.is-open .menu__nav a:nth-child(4) .menu__mask>span{transition-delay:.545s}
+.menu.is-open .menu__nav a:nth-child(5) .menu__mask>span{transition-delay:.6s}
+.menu.is-open .menu__nav a:nth-child(6) .menu__mask>span{transition-delay:.655s}
+.menu.is-open .menu__nav a:nth-child(7) .menu__mask>span{transition-delay:.71s}
+.menu.is-open .menu__nav a:nth-child(8) .menu__mask>span{transition-delay:.765s}
+.menu.is-open .menu__clock{opacity:1;transform:none;transition-delay:.75s}
+.menu.is-open .menu__row{opacity:1;transform:none;transition-delay:.81s}
+/* Close: everything leaves quickly and together. */
+.menu.is-closing .menu__mask>span{transform:translateY(-110%);transition:transform .35s cubic-bezier(.76,0,.24,1)}
+.menu.is-closing .menu__rule{transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.76,0,.24,1)}
+/* Very narrow phones: drop the word so the header still fits on one line. */
+@media (max-width:359px){.menubtn__word{display:none}}
 
 /* --- hero ---------------------------------------------------------------- */
 .hero{padding-top:clamp(2.5rem,5vw,4rem);padding-bottom:clamp(3.5rem,7vw,6rem)}
