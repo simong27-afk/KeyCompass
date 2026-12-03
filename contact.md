@@ -39,6 +39,9 @@ claiming to come from KeyCompass.
   [uk.linkedin.com/in/simongeils](https://uk.linkedin.com/in/simongeils). A page or profile
   using the KeyCompass name that is not one of those two is not KeyCompass, however
   convincing the logo looks.
+- **Only one website is ours:** keycompass.co.uk. KeyCompass has no connection with any
+  other website using the KeyCompass name, whatever its ending (.com, .cloud, .io or anything
+  else). If a site uses the name and is not keycompass.co.uk, it is not us.
 - **Only two addresses are ever used:** `hello@keycompass.co.uk` and
   `simon@keycompass.co.uk`. Read the address character by character before you reply.
   Lookalike domains cost a few pounds, and a single swapped letter is the oldest trick in

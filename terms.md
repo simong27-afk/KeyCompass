@@ -341,6 +341,9 @@ call that number back yourself.
 Only two email addresses are ours: hello@keycompass.co.uk and simon@keycompass.co.uk. Read the
 address character by character; lookalike domains are cheap.
 
+Our only website is keycompass.co.uk. We have no connection with any other website using the
+KeyCompass name, whatever its domain ending. KeyCompass is a trade mark of Simon Geils.
+
 We will never ask you for a recovery phrase, private key or wallet password, and we will never
 ask you to move funds to an address we give you. Any message doing either is not from us,
 whatever it appears to say.
@@ -394,4 +397,4 @@ place where you live.
 
 ---
 
-Version 1.4, published 29 October 2026.
+Version 1.5, published 3 December 2026.
