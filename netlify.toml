@@ -126,6 +126,34 @@
   [headers.values]
     Vary = "Accept, Accept-Encoding"
 
+# --- defensive domain -----------------------------------------------------
+# keycompass.uk is held so a copycat can't take it. It is a Netlify domain
+# alias of this site; these send every request to the same path on the real
+# address, so search engines only ever index keycompass.co.uk.
+[[redirects]]
+  from = "https://keycompass.uk/*"
+  to = "https://keycompass.co.uk/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.keycompass.uk/*"
+  to = "https://keycompass.co.uk/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://keycompass.uk/*"
+  to = "https://keycompass.co.uk/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.keycompass.uk/*"
+  to = "https://keycompass.co.uk/:splat"
+  status = 301
+  force = true
+
 # --- paths agents guess ----------------------------------------------------
 # The Is Agentic scan's own agent probed /docs, /faq, /services and /pricing and
 # hit 404s on all four. The site is one page with anchors, so those are real
