@@ -56,6 +56,9 @@
     Content-Type = "text/markdown; charset=utf-8"
     Vary = "Accept, Accept-Encoding"
     Cache-Control = "public, max-age=0, must-revalidate"
+    # Agents still read these, but search engines should index the HTML page,
+    # not this duplicate copy of it.
+    X-Robots-Tag = "noindex"
 
 [[headers]]
   for = "/.well-known/mcp"
