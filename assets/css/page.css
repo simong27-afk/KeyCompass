@@ -47,6 +47,9 @@
    specificity that wins. */
 .prose > p + p,.prose > p + ul,.prose > p + ol,.prose > ul + p,.prose > ol + p,
 .prose > p + .prose__scroll,.prose > .prose__scroll + p{margin-top:1.15rem}
+/* .prose__list sets margin-block:0 after the general sibling rule, so a list (or
+   anything else) straight under an H3 sat tight against it. Give it room. */
+.prose > .prose__h + *{margin-top:1rem}
 .prose strong{font-weight:600}
 .prose code{
   font-family:var(--mono);font-size:.875em;
