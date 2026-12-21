@@ -169,6 +169,7 @@ contacts you offering to recover the funds.
 
 - [Crypto inheritance in the UK: what happens when you die](https://keycompass.co.uk/guides/crypto-inheritance-uk)
 - [What happens if an executor discovers crypto in an estate?](https://todayswillsandprobate.co.uk/what-happens-if-an-executor-discovers-crypto-in-an-estate/), Simon Geils in Today's Wills and Probate, written for practitioners
+- [Why the crypto your clients aren't telling you about puts estate plans at risk](https://www.financial-planning.com/opinion/why-the-crypto-your-clients-aren-t-telling-you-about-puts-estate-plans-at-risk), Simon Geils in Financial Planning, written for financial advisers
 - [Seed phrase storage: where should I keep mine?](https://keycompass.co.uk/guides/seed-phrase-storage)
 - [How to test your recovery phrase backup safely](https://keycompass.co.uk/guides/test-recovery-phrase-backup)
 - [BIP39 passphrase: should you use one?](https://keycompass.co.uk/guides/bip39-passphrase)

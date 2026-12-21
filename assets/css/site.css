@@ -751,3 +751,11 @@ body{
 .ring--1{--len:1408}
 .ring--2{--len:896}
 .ring--core{--len:256}
+
+/* -- press strip (under the hero) ----------------------------------------- */
+.press{background:var(--pitch);color:var(--ground);border-block:1px solid var(--line-d)}
+.press__in{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 2.5rem;padding-block:1.35rem}
+.press__list{display:flex;flex-wrap:wrap;gap:.5rem 2.25rem;list-style:none;margin:0;padding:0}
+.press__list a{display:inline-flex;align-items:center;gap:.4em;font:400 clamp(1.0625rem,1.7vw,1.375rem)/1.2 var(--font);letter-spacing:-.02em;color:var(--ground);opacity:.8;text-decoration:none;transition:opacity .2s}
+.press__list a:hover,.press__list a:focus-visible{opacity:1}
+.press__arr{width:.5em;height:.5em;flex:none}

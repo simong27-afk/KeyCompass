@@ -58,6 +58,8 @@ attorney support are offered: see [crypto inheritance planning](https://keycompa
 
 ## In the press
 
+- [Why the crypto your clients aren't telling you about puts estate plans at risk](https://www.financial-planning.com/opinion/why-the-crypto-your-clients-aren-t-telling-you-about-puts-estate-plans-at-risk), by Simon Geils, Financial Planning, 18 December 2026. An opinion piece for US financial
+  advisers on why self-custodied crypto is missing from most estate plans, and how to fix it.
 - [What happens if an executor discovers crypto in an estate?](https://todayswillsandprobate.co.uk/what-happens-if-an-executor-discovers-crypto-in-an-estate/), by Simon Geils, Today's Wills and Probate, 19 November 2026. A
   practical article for solicitors, will writers and executors on finding, recording,
   valuing and safely recovering crypto in an estate.

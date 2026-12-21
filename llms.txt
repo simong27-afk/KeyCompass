@@ -87,6 +87,9 @@ addresses are used: hello@keycompass.co.uk and simon@keycompass.co.uk, and one p
 
 ## Press
 
+- [Why the crypto your clients aren't telling you about puts estate plans at risk](https://www.financial-planning.com/opinion/why-the-crypto-your-clients-aren-t-telling-you-about-puts-estate-plans-at-risk): Simon Geils in
+  *Financial Planning*, a US publication for financial advisers and wealth managers,
+  18 December 2026. Opinion piece on self-custodied crypto missing from clients' estate plans.
 - [What happens if an executor discovers crypto in an estate?](https://todayswillsandprobate.co.uk/what-happens-if-an-executor-discovers-crypto-in-an-estate/): Simon Geils in
   *Today's Wills and Probate*, a UK trade publication for wills and probate professionals,
   19 November 2026. Independent coverage on finding, recording, valuing and recovering crypto

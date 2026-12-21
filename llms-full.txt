@@ -16,6 +16,9 @@ self-custody consultant. Onboarding sessions if you're starting out, security re
 already hold your own keys. No product to sell you and no opinion on what you should buy:
 just the technical work, done alongside you on a video call.
 
+As featured in [Financial Planning](https://www.financial-planning.com/opinion/why-the-crypto-your-clients-aren-t-telling-you-about-puts-estate-plans-at-risk) and
+[Today's Wills and Probate](https://todayswillsandprobate.co.uk/what-happens-if-an-executor-discovers-crypto-in-an-estate/).
+
 ### The boundary
 
 KeyCompass is **not a custodian, not a broker, and not an adviser.**
@@ -711,6 +714,7 @@ contacts you offering to recover the funds.
 
 - [Crypto inheritance in the UK: what happens when you die](https://keycompass.co.uk/guides/crypto-inheritance-uk)
 - [What happens if an executor discovers crypto in an estate?](https://todayswillsandprobate.co.uk/what-happens-if-an-executor-discovers-crypto-in-an-estate/), Simon Geils in Today's Wills and Probate, written for practitioners
+- [Why the crypto your clients aren't telling you about puts estate plans at risk](https://www.financial-planning.com/opinion/why-the-crypto-your-clients-aren-t-telling-you-about-puts-estate-plans-at-risk), Simon Geils in Financial Planning, written for financial advisers
 - [Seed phrase storage: where should I keep mine?](https://keycompass.co.uk/guides/seed-phrase-storage)
 - [How to test your recovery phrase backup safely](https://keycompass.co.uk/guides/test-recovery-phrase-backup)
 - [BIP39 passphrase: should you use one?](https://keycompass.co.uk/guides/bip39-passphrase)
@@ -780,6 +784,8 @@ attorney support are offered: see [crypto inheritance planning](https://keycompa
 
 ### In the press
 
+- [Why the crypto your clients aren't telling you about puts estate plans at risk](https://www.financial-planning.com/opinion/why-the-crypto-your-clients-aren-t-telling-you-about-puts-estate-plans-at-risk), by Simon Geils, Financial Planning, 18 December 2026. An opinion piece for US financial
+  advisers on why self-custodied crypto is missing from most estate plans, and how to fix it.
 - [What happens if an executor discovers crypto in an estate?](https://todayswillsandprobate.co.uk/what-happens-if-an-executor-discovers-crypto-in-an-estate/), by Simon Geils, Today's Wills and Probate, 19 November 2026. A
   practical article for solicitors, will writers and executors on finding, recording,
   valuing and safely recovering crypto in an estate.

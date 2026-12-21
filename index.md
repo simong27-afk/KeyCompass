@@ -9,6 +9,9 @@ self-custody consultant. Onboarding sessions if you're starting out, security re
 already hold your own keys. No product to sell you and no opinion on what you should buy:
 just the technical work, done alongside you on a video call.
 
+As featured in [Financial Planning](https://www.financial-planning.com/opinion/why-the-crypto-your-clients-aren-t-telling-you-about-puts-estate-plans-at-risk) and
+[Today's Wills and Probate](https://todayswillsandprobate.co.uk/what-happens-if-an-executor-discovers-crypto-in-an-estate/).
+
 ## The boundary
 
 KeyCompass is **not a custodian, not a broker, and not an adviser.**
